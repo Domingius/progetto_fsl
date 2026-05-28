@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Percorso FSL – Domenico Martiradonna | ITT Panetti-Pitagora</title>
+    <!-- Google Fonts: Space Grotesk & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN per icone tech e moderne -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        :root {
+            --bg-main: #060a13;
+            --bg-card: rgba(10, 25, 47, 0.7);
+            --bg-card-hover: rgba(16, 36, 66, 0.9);
+            --neon-blue: #00f0ff;
+            --neon-purple: #7000ff;
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+            --border-glow: rgba(0, 240, 255, 0.2);
+            --border-glow-hover: rgba(0, 240, 255, 0.6);
+            --font-title: 'Space Grotesk', sans-serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 240, 255, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(112, 0, 255, 0.05) 0%, transparent 40%);
+            background-attachment: fixed;
+        }
+
+        /* Sfondo Tech a Circuiti (Astratto via CSS) */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.01) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.01) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Navbar Glassmorphism */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(6, 10, 19, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-title);
+            font-weight: 700;
+            font-size: 1.4rem;
+            letter-spacing: -0.5px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s, text-shadow 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--neon-blue);
+            text-shadow: 0 0 8px rgba(0, 240, 255, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 2rem;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            z-index: 2;
+        }
+
+        .badge-class {
+            background: rgba(0, 240, 255, 0.1);
+            border: 1px solid var(--neon-blue);
+            color: var(--neon-blue);
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.15);
+        }
+
+        .hero h1 {
+            font-family: var(--font-title);
+            font-size: 3.8rem;
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff 40%, #a5f3fc 70%, var(--neon-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 2.5rem auto;
+        }
+
+        .btn-cyber {
+            background: linear-gradient(135deg, var(--neon-blue), #00d0ff);
+            color: #000;
+            font-family: var(--font-title);
+            font-weight: 600;
+            padding: 1rem 2.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            box-shadow: 0 0 25px rgba(0, 240, 255, 0.4);
+            transition: box-shadow 0.3s;
+        }
+
+        .btn-cyber:hover {
+            box-shadow: 0 0 35px rgba(0, 240, 255, 0.6);
+        }
+
+        /* Contenitori Sezioni Comuni */
+        section {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+        }
+
+        .section-title {
+            font-family: var(--font-title);
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title span {
+            color: var(--neon-blue);
+        }
+
+        /* Intro & Statistiche */
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .intro-text p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glow);
+            padding: 2rem 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            backdrop-filter: blur(8px);
+            transition: border-color 0.3s;
+        }
+
+        .stat-card:hover {
+            border-color: var(--neon-blue);
+        }
+
+        .stat-number {
+            font-family: var(--font-title);
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--neon-blue);
+            margin-bottom: 0.25rem;
+            text-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Timeline Triennio */
+        .timeline-section {
+            background: rgba(2, 6, 23, 0.4);
+            border-radius: 24px;
+            padding: 4rem 2rem;
+            border: 1px solid rgba(255,255,255,0.03);
+        }
+
+        .year-block {
+            margin-bottom: 5rem;
+        }
+
+        .year-block:last-child {
+            margin-bottom: 0;
+        }
+
+        .year-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 1rem;
+        }
+
+        .year-title {
+            font-family: var(--font-title);
+            font-size: 2rem;
+            color: #fff;
+        }
+
+        .year-tag {
+            background: linear-gradient(135deg, var(--neon-purple), #9333ea);
+            padding: 0.3rem 1rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .cards-grid.large-grid {
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glow);
+            border-radius: 12px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        /* Rimosso l'effetto di movimento (scale/translate) e lo pseudoelemento ::before per renderlo più semplice */
+        .project-card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-glow-hover);
+        }
+
+        .card-icon {
+            color: var(--neon-blue);
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            background: rgba(0, 240, 255, 0.05);
+            border-radius: 8px;
+        }
+
+        .project-card h4 {
+            font-family: var(--font-title);
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            color: #fff;
+        }
+
+        .project-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            flex-grow: 1;
+        }
+
+        /* Competenze Acquisite */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: border-color 0.3s;
+        }
+
+        /* Hover semplificato */
+        .skill-item:hover {
+            border-color: var(--neon-blue);
+        }
+
+        .skill-item i, .skill-item svg {
+            color: var(--neon-blue);
+            margin-bottom: 1rem;
+        }
+
+        .skill-item h5 {
+            font-family: var(--font-title);
+            font-size: 1.1rem;
+            color: #fff;
+        }
+
+        /* Aziende & Partner Logo Wall */
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .partner-card {
+            background: rgba(10, 25, 47, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            font-family: var(--font-title);
+            font-weight: 600;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .partner-card:hover {
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.2);
+            background: rgba(10, 25, 47, 0.8);
+        }
+
+        .partner-dot {
+            width: 6px;
+            height: 6px;
+            background-color: var(--neon-blue);
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px var(--neon-blue);
+        }
+
+        /* Conclusion Outro Box */
+        .conclusion-box {
+            background: linear-gradient(135deg, rgba(10, 25, 47, 0.8), rgba(6, 10, 19, 0.9));
+            border: 1px solid var(--border-glow);
+            border-radius: 20px;
+            padding: 4rem 3rem;
+            text-align: center;
+            max-width: 1000px;
+            margin: 4rem auto 0 auto;
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        .conclusion-box h3 {
+            font-family: var(--font-title);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: #fff;
+        }
+
+        .conclusion-box p {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            background-color: #030712;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            margin-top: 6rem;
+        }
+
+        footer p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-family: var(--font-title);
+            letter-spacing: 0.5px;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 1024px) {
+            .intro-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            .hero p {
+                font-size: 1.1rem;
+            }
+            section {
+                padding: 4rem 1.5rem;
+            }
+            .conclusion-box {
+                padding: 2.5rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <i data-lucide="terminal"></i> DOMENICO <span>MARTIRADONNA</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#intro">Introduzione</a></li>
+                    <li><a href="#timeline">Triennio</a></li>
+                    <li><a href="#competenze">Competenze</a></li>
+                    <li><a href="#partner">Partner</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="badge-class">Domenico Martiradonna • V ITIA C</div>
+            <h1>Il mio percorso FSL</h1>
+            <p>Esperienze, competenze e orientamento nel triennio 2023-2026. L'innovazione tecnologica incontra la mia crescita professionale.</p>
+            <a href="#intro" class="btn-cyber">
+                Scopri le mie attività <i data-lucide="arrow-down"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Intro Section con Statistiche -->
+    <section id="intro" class="intro-grid">
+        <div class="intro-text">
+            <h2 class="section-title" style="text-align: left; margin-bottom: 1.5rem;">
+                L'Inizio del Mio <span>Futuro</span>
+            </h2>
+            <p>Nel corso del triennio 2023-2026, come studente della classe V ITIA C dell'ITT Panetti-Pitagora di Bari, ho partecipato attivamente a numerosi percorsi FSL (Formazione Scuola Lavoro).</p>
+            <p>In stretta sinergia con aziende leader di settore, università d'eccellenza ed enti formativi, ho affrontato attività mirate sia online che in presenza. Un ecosistema formativo che mi ha permesso di sviluppare competenze tecniche, digitali e di chiarire il mio orientamento professionale.</p>
+        </div>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">3</div>
+                <div class="stat-label">Anni di Attività</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">20+</div>
+                <div class="stat-label">Progetti Completati</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">150+</div>
+                <div class="stat-label">Ore Formative</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">10+</div>
+                <div class="stat-label">Partner Nazionali</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Triennio -->
+    <section id="timeline" class="timeline-section">
+        <h2 class="section-title">Timeline del <span>Triennio</span></h2>
+
+        <!-- TERZO ANNO -->
+        <div class="year-block">
+            <div class="year-header">
+                <div class="year-title">Terzo Anno</div>
+                <div class="year-tag">A.S. 2023/2024</div>
+            </div>
+            <div class="cards-grid">
+                <div class="project-card">
+                    <div>
+                        <div class="card-icon"><i data-lucide="shield-check"></i></div>
+                        <h4>ANFOS</h4>
+                        <p>Corso strutturato sulla sicurezza nei luoghi di lavoro in modalità e-learning. Completato con successo mediante test e rilascio di attestato finale valido.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div>
+                        <div class="card-icon"><i data-lucide="award"></i></div>
+                        <h4>IBM SkillBuild</h4>
+                        <p>Partecipazione a webinar di approfondimento sulle nuove tecnologie e acquisizione di certificazioni digitali riconosciute a livello internazionale.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div>
+                        <div class="card-icon"><i data-lucide="lightbulb"></i></div>
+                        <h4>Sprint School</h4>
+                        <p>Focus verticale dedicato all'autoimprenditorialità, ai modelli startup e alle metodologie per lo sviluppo e il pitch di idee di business innovative.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUARTO ANNO -->
+        <div class="year-block">
+            <div class="year-header">
+                <div class="year-title">Quarto Anno</div>
+                <div class="year-tag">A.S. 2024/2025</div>
+            </div>
+            <div class="cards-grid">
+                <div class="project-card">
+                    <div>
+                        <div class="card-icon"><i data-lucide="smartphone"></i></div>
+                        <h4>LV8 – Fondazione Vodafone</h4>
+                        <p>Percorso interattivo targato Next Level ETS per l'ampliamento delle competenze digitali avanzate, culminato nel rilascio dell'OpenBadge DigComp 2.2.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div>
+                        <div class="card-icon"><i data-lucide="train"></i></div>
+                        <h4>Mermec AngelStar</h4>
+                        <p>Sessioni mirate di orientamento specialistico incentrate sulle professioni ferroviarie ad alto tasso tecnologico e sui sistemi embedded.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div>
+                        <div class="card-icon"><i data-lucide="cpu"></i></div>
+                        <h4>Apulia Digital</h4>
+                        <p>Formazione specialistica sulle applicazioni pratiche dell'Intelligenza Artificiale applicata ai flussi di comunicazione digitale moderna.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div>
+                        <div class="card-icon"><i data-lucide="binary"></i></div>
+                        <h4>Accenture JobLab</h4>
+                        <p>Evoluzione dei laboratori informatici con task avanzate e architetture di sviluppo software più complesse.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUINTO ANNO -->
+        <div class="year-block">
+            <div class="year-header">
+                <div class="year-title">Quinto Anno</div>
+                <div class="year-tag">A.S. 2025/2026</div>
+            </div>
+            <div class="cards-grid large-grid">
+                <div class="project-card">
+                    <div>
+                        <div class="card-icon"><i data-lucide="users"></i></div>
+                        <h4>Open Fiber</h4>
+                        <p>Open day incentrato sulle professioni delle reti e delle infrastrutture digitali, arricchito da simulazioni reali di colloqui di lavoro.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div>
+                        <div class="card-icon"><i data-lucide="globe"></i></div>
+                        <h4>Mind The Web</h4>
+                        <p>Modulo interamente dedicato all'educazione critica ai media digitali e all'analisi dell'impatto dell'Intelligenza Artificiale generativa.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div>
+                        <div class="card-icon"><i data-lucide="compass"></i></div>
+                        <h4>OrientaPuglia</h4>
+                        <p>Visita alla fiera di orientamento universitario e professionale per una scelta consapevole del mio percorso post-diploma.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div>
+                        <div class="card-icon"><i data-lucide="trending-up"></i></div>
+                        <h4>Megamark – Il Futuro Ti Assomiglia</h4>
+                        <p>Incontro e percorso motivazionale focalizzato sul self-empowerment, soft skills e percorsi di crescita personale.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div>
+                        <div class="card-icon"><i data-lucide="graduation-cap"></i></div>
+                        <h4>Salone dello Studente</h4>
+                        <p>Partecipazione a workshop interattivi, test attitudinali e desk informativi dedicati all'orientamento universitario.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div>
+                        <div class="card-icon"><i data-lucide="school"></i></div>
+                        <h4>Politecnico di Bari</h4>
+                        <p>Incontri accademici di presentazione dell'offerta formativa delle facoltà di Ingegneria e dell'area scientifico-tecnologica.</p>
+                    </div>
+                </div>
+                <!-- Card Auriga chiusa correttamente -->
+                <div class="project-card">
+                    <div>
+                        <div class="card-icon"><i data-lucide="layers"></i></div>
+                        <h4>Auriga SpA</h4>
+                        <p>Visita aziendale e approfondimento sulle dinamiche di sviluppo software in ambito bancario e finanziario.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sezioni Aggiunte: Competenze e Partner -->
+    <section id="competenze">
+        <h2 class="section-title">Le Mie <span>Competenze</span></h2>
+        <div class="skills-grid">
+            <div class="skill-item">
+                <i data-lucide="network"></i>
+                <h5>Reti & Cisco</h5>
+            </div>
+            <div class="skill-item">
+                <i data-lucide="code"></i>
+                <h5>Sviluppo Web (PHP)</h5>
+            </div>
+            <div class="skill-item">
+                <i data-lucide="database"></i>
+                <h5>Database & SQL</h5>
+            </div>
+            <div class="skill-item">
+                <i data-lucide="cpu"></i>
+                <h5>Hardware & IoT</h5>
+            </div>
+        </div>
+    </section>
+
+    <section id="partner">
+        <h2 class="section-title">Aziende & <span>Partner</span></h2>
+        <div class="partners-grid">
+            <div class="partner-card"><span class="partner-dot"></span> Open Fiber</div>
+            <div class="partner-card"><span class="partner-dot"></span> Accenture</div>
+            <div class="partner-card"><span class="partner-dot"></span> Mermec</div>
+            <div class="partner-card"><span class="partner-dot"></span> Vodafone</div>
+            <div class="partner-card"><span class="partner-dot"></span> IBM</div>
+            <div class="partner-card"><span class="partner-dot"></span> Poliba</div>
+        </div>
+        
+        <div class="conclusion-box">
+            <h3>Pronto per il Futuro</h3>
+            <p>Questo percorso mi ha permesso di unire la passione per l'informatica e le reti con le giuste competenze trasversali, preparandomi concretamente alle prossime sfide del mondo del lavoro e dell'università.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Domenico Martiradonna | ITT Panetti-Pitagora - Bari</p>
+    </footer>
+
+    <!-- Script per attivare le icone Lucide -->
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
